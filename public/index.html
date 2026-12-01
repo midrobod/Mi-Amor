@@ -20,9 +20,19 @@ html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;min-height:100vh;display:flex;justify-content:center;overflow-x:clip}
 button{font:inherit;cursor:pointer}
 [hidden]{display:none!important}
-.phone{position:relative;width:min(440px,100%);min-height:100vh;background:linear-gradient(#e6d6ff,var(--sky) 55%,#f1e6ff);overflow:hidden;padding:max(28px,env(safe-area-inset-top)) 18px 0}
-@media(min-width:600px){.phone{min-height:auto;margin:28px 0;border-radius:36px;border:10px solid #1a0a33;box-shadow:0 30px 60px #0008}}
-.snow{position:absolute;inset:0;pointer-events:none;z-index:3}
+.phone{position:relative;width:100%;min-height:100vh;background:linear-gradient(#e6d6ff,var(--sky) 55%,#f1e6ff);overflow:hidden;padding:max(28px,env(safe-area-inset-top)) max(18px,4vw) 0}
+.layout{position:relative;max-width:1200px;margin:0 auto}
+@media(min-width:900px){
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,80px);align-items:center;min-height:calc(100vh - 28px)}
+  .side header,.side .status{text-align:left}
+  .side .intro{margin-left:0;max-width:40ch;font-size:17px}
+  .side h1{font-size:clamp(48px,5.4vw,72px)}
+  .side .cd{margin-left:0;max-width:460px}
+  .side .cd-n b{font-size:40px}
+  .scene{max-width:min(560px,58vh)!important}
+}
+@media(min-width:600px) and (max-width:899px){.scene{max-width:480px!important}.cd{max-width:460px!important}}
+.snow{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:3}
 header{text-align:center;position:relative;z-index:2}
 h1{font:400 clamp(36px,10vw,44px)/1 "DM Serif Display",Georgia,serif;color:var(--wall2);margin:0}
 #secret{cursor:default;-webkit-tap-highlight-color:transparent}
@@ -38,20 +48,21 @@ h1{font:400 clamp(36px,10vw,44px)/1 "DM Serif Display",Georgia,serif;color:var(-
 .cd-n span{display:block;font-size:12px;font-weight:800;color:#6b5a8c;margin-top:4px}
 .cd-ya{font:400 28px/1.1 "DM Serif Display",Georgia,serif;margin:4px 0}
 /* Casa */
-.scene{position:relative;margin:8px auto 0;width:100%;max-width:360px;padding-bottom:58px}
-.house{position:relative;z-index:4;width:74%;margin:0 auto;padding-top:14px}
-.roof{position:relative;z-index:1;height:118px;background:var(--roof);clip-path:polygon(50% 0,100% 62%,100% 100%,0 100%,0 62%);display:flex;align-items:flex-end;justify-content:center;gap:14px;padding-bottom:10px}
+.scene{position:relative;margin:8px auto 0;width:100%;max-width:380px;padding-bottom:16%}
+.house{position:relative;z-index:4;width:74%;margin:0 auto;padding-top:5cqw;container-type:inline-size}
+.scene{container-type:inline-size}
+.roof{position:relative;z-index:1;height:44cqw;background:var(--roof);clip-path:polygon(50% 0,100% 62%,100% 100%,0 100%,0 62%);display:flex;align-items:flex-end;justify-content:center;gap:5cqw;padding-bottom:4cqw}
 .roof::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#0000 0 22px,#e3b8f2 22px 24px);opacity:.6}
-.chim{position:absolute;left:68%;top:8px;width:24px;height:60px;background:var(--wall2);border-radius:4px 4px 0 0}
+.chim{position:absolute;left:68%;top:3cqw;width:9cqw;height:22cqw;background:var(--wall2);border-radius:4px 4px 0 0}
 .chim::before{content:"";position:absolute;left:-4px;right:-4px;top:-6px;height:12px;background:#fff;border-radius:8px}
 .snowcap{position:relative;height:12px;margin:-6px -10px 0;background:#fff;border-radius:12px;z-index:2;box-shadow:0 2px 0 #d9c9f2}
-.walls{background:linear-gradient(90deg,var(--wall2),var(--wall) 12%,var(--wall) 88%,var(--wall2));padding:14px 12px 0;border-radius:0 0 6px 6px;position:relative}
+.walls{background:linear-gradient(90deg,var(--wall2),var(--wall) 12%,var(--wall) 88%,var(--wall2));padding:5cqw 4.5cqw 0;border-radius:0 0 6px 6px;position:relative}
 .walls::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(#0000 0 30px,#ffffff10 30px 32px);pointer-events:none}
-.floor{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px;position:relative}
+.floor{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3.8cqw;margin-bottom:4.5cqw;position:relative}
 .floor.ground{grid-template-columns:repeat(2,minmax(0,1fr)) 1.3fr minmax(0,1fr);align-items:end;margin-bottom:0}
-.win{position:relative;aspect-ratio:3/4;border:3px solid var(--gold);border-radius:40px 40px 6px 6px;background:var(--cream);color:var(--wall2);font:400 20px/1 "DM Serif Display",Georgia,serif;display:grid;place-content:center;padding:0;transition:transform .15s;box-shadow:inset 0 -6px 0 #f1e2c8}
+.win{position:relative;aspect-ratio:3/4;border:3px solid var(--gold);border-radius:40px 40px 6px 6px;background:var(--cream);color:var(--wall2);font:400 7.5cqw/1 "DM Serif Display",Georgia,serif;display:grid;place-content:center;padding:0;transition:transform .15s;box-shadow:inset 0 -6px 0 #f1e2c8}
 .win::after{content:"";position:absolute;left:-5px;right:-5px;bottom:-7px;height:6px;background:#fff;border-radius:4px}
-.roof .win{width:52px;position:relative;z-index:1}
+.roof .win{width:19.5cqw;position:relative;z-index:1}
 .win:focus-visible,.door:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .win.locked{background:linear-gradient(#e7dcf7,#d8c8f0);color:#8d7bb0;box-shadow:inset 0 -6px 0 #c9b6e8}
 .win.locked::before,.door.locked .wreath::before{content:"";position:absolute;bottom:6px;left:50%;width:9px;height:7px;transform:translateX(-50%);background:#8d7bb0;border-radius:2px}
@@ -61,30 +72,30 @@ h1{font:400 clamp(36px,10vw,44px)/1 "DM Serif Display",Georgia,serif;color:var(-
 .win.seen::before{content:"♥";position:absolute;top:6px;left:50%;transform:translateX(-50%);font:12px/1 Nunito,sans-serif;color:var(--pink)}
 .win.shake,.door.shake{animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-.door{position:relative;height:118px;border:3px solid var(--gold);border-bottom:0;border-radius:50px 50px 0 0;background:linear-gradient(90deg,var(--plum) 49%,#2a0550 49% 51%,var(--plum) 51%);display:grid;place-items:center;padding:0}
-.wreath{position:relative;width:52px;height:52px;border-radius:50%;border:8px solid var(--pine);background:var(--cream);display:grid;place-content:center;font:400 18px/1 "DM Serif Display",Georgia,serif;color:var(--wall2);box-shadow:0 0 0 2px #24553d}
+.door{position:relative;height:44cqw;border:3px solid var(--gold);border-bottom:0;border-radius:50px 50px 0 0;background:linear-gradient(90deg,var(--plum) 49%,#2a0550 49% 51%,var(--plum) 51%);display:grid;place-items:center;padding:0}
+.wreath{position:relative;width:19.5cqw;height:19.5cqw;border-radius:50%;border:3cqw solid var(--pine);background:var(--cream);display:grid;place-content:center;font:400 6.5cqw/1 "DM Serif Display",Georgia,serif;color:var(--wall2);box-shadow:0 0 0 2px #24553d}
 .wreath::after{content:"";position:absolute;top:-12px;left:50%;width:14px;height:10px;transform:translateX(-50%);background:var(--pink);border-radius:50% 50% 2px 2px}
 .door.today .wreath{box-shadow:0 0 0 2px #24553d,0 0 20px 6px #ffd76a}
 .door.open .wreath,.door.today .wreath{background:#ffe58f}
 .edit-mark{position:absolute;top:-8px;right:-8px;z-index:2;width:20px;height:20px;border-radius:50%;font:800 12px/20px Nunito,sans-serif;text-align:center;color:#fff;background:#d6336c}
 .edit-mark.ok{background:#2f9e6b}
-.tree{position:absolute;bottom:40px;width:56px;z-index:5}
+.tree{position:absolute;bottom:11cqw;width:15.5cqw;z-index:5}
 .tree.l{left:-2px}.tree.r{right:-2px;transform:scaleX(-1)}
-.ground-snow{position:absolute;left:-18px;right:-18px;bottom:0;height:72px;background:#fff;border-radius:50% 50% 0 0/30px 30px 0 0;z-index:2;box-shadow:0 -3px 0 #e2d2f6}
-.fence{position:absolute;left:0;right:0;bottom:58px;height:26px;z-index:2;background:repeating-linear-gradient(90deg,#fff 0 8px,#0000 8px 18px);clip-path:polygon(0 30%,100% 30%,100% 100%,0 100%);opacity:.95}
+.ground-snow{position:absolute;left:-5cqw;right:-5cqw;bottom:0;height:20cqw;background:#fff;border-radius:50% 50% 0 0/30px 30px 0 0;z-index:2;box-shadow:0 -3px 0 #e2d2f6}
+.fence{position:absolute;left:0;right:0;bottom:16cqw;height:26px;z-index:2;background:repeating-linear-gradient(90deg,#fff 0 8px,#0000 8px 18px);clip-path:polygon(0 30%,100% 30%,100% 100%,0 100%);opacity:.95}
 .fence::before{content:"";position:absolute;left:0;right:0;top:45%;height:4px;background:#fff}
 .firma{position:relative;z-index:3;text-align:center;margin:-34px 0 0;min-height:24px;padding:0 0 24px;font-weight:800;color:var(--wall2)}
 
 /* Pantalla de sorpresa */
-.det{position:fixed;top:0;bottom:0;left:max(0px,calc(50% - 220px));right:max(0px,calc(50% - 220px));z-index:10;background:linear-gradient(160deg,#7c3aed,#4c1d95);color:#fff;overflow-y:auto;padding:max(28px,env(safe-area-inset-top)) 22px 120px;animation:slide .35s ease}
+.det{position:fixed;inset:0;z-index:10;background:linear-gradient(160deg,#7c3aed,#4c1d95);color:#fff;overflow-y:auto;padding:max(28px,env(safe-area-inset-top)) 22px 120px;animation:slide .35s ease}
 @keyframes slide{from{transform:translateY(30px);opacity:0}}
-.tiles{display:flex;justify-content:center;gap:12px;margin:10px 0 6px}
+.tiles{display:flex;justify-content:center;gap:12px;margin-top:10px;margin-bottom:6px}
 .tiles b{position:relative;width:86px;height:104px;border-radius:12px;background:var(--cream);color:var(--wall2);font:400 72px/104px "DM Serif Display",Georgia,serif;text-align:center;box-shadow:0 8px 0 #d9c7f5,0 14px 24px #0005}
 .tiles b::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:#0000001a}
 .tiles b::after{content:"";position:absolute;top:-8px;left:50%;width:10px;height:18px;transform:translateX(-50%);background:var(--gold);border-radius:5px}
-.det .mes{text-align:center;margin:16px 0 4px;font-weight:800;letter-spacing:.02em;color:#e9d5ff}
-.det h2{font:400 32px/1.1 "DM Serif Display",Georgia,serif;text-align:center;margin:0 0 18px;text-wrap:balance}
-.box{background:#fff;color:var(--ink);border-radius:18px;padding:18px;margin:0 0 14px;box-shadow:0 10px 24px #0003}
+.det .mes{text-align:center;margin:16px auto 4px;font-weight:800;letter-spacing:.02em;color:#e9d5ff}
+.det h2{font:400 clamp(32px,4vw,44px)/1.1 "DM Serif Display",Georgia,serif;text-align:center;margin:0 auto 18px;text-wrap:balance}
+.box{background:#fff;color:var(--ink);border-radius:18px;padding:18px;margin:0 auto 14px;box-shadow:0 10px 24px #0003}
 .box p{margin:0;white-space:pre-line;font-size:17px}
 .box img{width:100%;border-radius:12px;display:block}
 .box audio{width:100%}
@@ -103,13 +114,16 @@ textarea{min-height:96px;resize:vertical}
 .back{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:12;box-shadow:0 8px 20px #0005}
 
 /* Editor */
-.sheet{position:fixed;top:0;bottom:0;left:max(0px,calc(50% - 220px));right:max(0px,calc(50% - 220px));z-index:20;background:#faf6ff;overflow-y:auto;padding:max(20px,env(safe-area-inset-top)) 18px 40px;animation:slide .3s ease}
+.det>*{max-width:640px;margin-left:auto;margin-right:auto}
+.sheet .in{max-width:680px;margin:0 auto}
+.sheet{position:fixed;inset:0;z-index:20;background:#faf6ff;overflow-y:auto;padding:max(20px,env(safe-area-inset-top)) 18px 40px;animation:slide .3s ease}
 .sheet h2{font:400 28px/1.1 "DM Serif Display",Georgia,serif;color:var(--wall2);margin:0 0 4px}
 .sheet h3{margin:22px 0 8px;color:var(--wall2)}
 .sheet label{display:block;font-weight:800;font-size:14px;margin:12px 0 4px}
+.sheet label.btn{display:inline-flex;font-size:16px}
 .sheet .hint{font-size:13px;color:#6b5a8c;margin:4px 0 0}
 .top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
-.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
 .days button{min-height:64px;border-radius:14px;border:2px solid #e2d4f7;background:#fff;color:var(--wall2);font-weight:800;padding:6px}
 .days button span{display:block;font-size:12px;font-weight:600;color:#6b5a8c}
 .days button.ok{border-color:#2f9e6b}
@@ -130,6 +144,8 @@ textarea{min-height:96px;resize:vertical}
 <body>
 <div class="phone" id="phone">
   <canvas class="snow" id="snow"></canvas>
+  <div class="layout">
+  <div class="side">
   <header>
     <h1>Calendario<br>de Advient<span id="secret">o</span></h1>
     <p class="para" id="para"></p>
@@ -141,6 +157,8 @@ textarea{min-height:96px;resize:vertical}
     <p class="cd-ya" id="cdYa" hidden>¡Ya estamos juntos! 💜</p>
   </div>
   <p class="status" id="status">Cargando…</p>
+  </div>
+  <div class="main">
   <div class="scene">
     <div class="house" id="house"></div>
     <svg class="tree l" viewBox="0 0 64 100" aria-hidden="true"><path d="M32 2 8 40h12L4 66h16L0 92h64L44 66h16L44 40h12Z" fill="#2f6b4f"/><path d="M32 2 20 21h8l-2 4h12L32 2Z" fill="#fff" opacity=".9"/><rect x="27" y="90" width="10" height="10" fill="#6b3d2a"/><circle cx="22" cy="58" r="3" fill="#f28fb1"/><circle cx="40" cy="78" r="3" fill="#e9b949"/><circle cx="36" cy="44" r="3" fill="#fff"/></svg>
@@ -149,6 +167,8 @@ textarea{min-height:96px;resize:vertical}
     <div class="ground-snow" aria-hidden="true"></div>
   </div>
   <p class="firma" id="firma"></p>
+  </div>
+  </div>
 
   <section class="det" id="det" hidden aria-live="polite">
     <div class="tiles" aria-hidden="true"><b id="t1">0</b><b id="t2">7</b></div>
@@ -392,7 +412,7 @@ textarea{min-height:96px;resize:vertical}
   const listaEditor = () => {
     const a = adm.ajustes, nRes = Object.keys(adm.respuestas || {}).length;
     const dias = []; for (let d = pub.primero; d <= pub.ultimo; d++) dias.push(d);
-    $("#ed").innerHTML = `
+    $("#ed").innerHTML = `<div class="in">
       <div class="top"><h2>Modo editor</h2><button class="btn sec" id="salir">Ver como él</button></div>
       <p class="hint">${dias.filter(d => lleno(adm.dias[d])).length} de ${dias.length} ventanas listas${nRes ? ` · ${nRes} respuesta${nRes > 1 ? "s" : ""} suya${nRes > 1 ? "s" : ""} 💌` : ""}. Lo que guardes aquí lo ve él al instante.</p>
       <h3>Ventanas</h3>
@@ -406,12 +426,12 @@ textarea{min-height:96px;resize:vertical}
         <p class="hint">Déjalo vacío para ocultar la cuenta regresiva.</p>
         <label for="aLlegT">Texto de la cuenta regresiva</label><input id="aLlegT" value="${esc(a.textoLlegada)}" placeholder="Para volver a abrazarnos faltan">
         <div class="acts"><button class="btn" type="submit">Guardar</button></div>
-      </form>`;
+      </form></div>`;
     $("#ed").hidden = false; $("#ed").scrollTop = 0;
   };
   const editarDia = d => {
     const c = adm.dias[d] || {}, r = adm.respuestas[d];
-    $("#ed").innerHTML = `
+    $("#ed").innerHTML = `<div class="in">
       <div class="top"><h2>${d} de diciembre</h2><button class="btn sec" id="volver">← Todas</button></div>
       ${r ? `<div class="reply"><b>Su respuesta 💌</b><br>${esc(r.texto)}</div>` : ""}
       <form id="fDia">
@@ -432,7 +452,7 @@ textarea{min-height:96px;resize:vertical}
       <label class="btn sec" style="margin-top:8px">Subir audio (máx. 4,5 MB)<input type="file" accept="audio/*" id="upAudio" hidden></label>
       <p class="hint">Para videos largos usa un enlace de YouTube (oculto) o Google Drive.</p>
       <h3>Zona peligrosa</h3>
-      <button class="btn sec" id="vaciar" type="button">Vaciar esta ventana</button>`;
+      <button class="btn sec" id="vaciar" type="button">Vaciar esta ventana</button></div>`;
     $("#ed").hidden = false; $("#ed").scrollTop = 0;
     $("#ed").dataset.d = d;
     previews(d);
@@ -521,7 +541,7 @@ textarea{min-height:96px;resize:vertical}
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let flakes = [];
   const size = () => {
-    cv.width = ph.clientWidth; cv.height = ph.clientHeight;
+    cv.width = innerWidth; cv.height = innerHeight;
     flakes = Array.from({ length: Math.round(cv.width / 9) }, () => ({ x: Math.random() * cv.width, y: Math.random() * cv.height, r: Math.random() * 2.2 + .8, s: Math.random() * .6 + .25 }));
   };
   const tick = () => {
@@ -532,7 +552,7 @@ textarea{min-height:96px;resize:vertical}
     }
     if (!reduce) requestAnimationFrame(tick);
   };
-  const ro = new ResizeObserver(size); ro.observe(ph); size(); tick();
+  addEventListener("resize", size); size(); tick();
 }
 </script>
 </body>
