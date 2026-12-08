@@ -7,7 +7,8 @@ const ZONA = "America/Bogota";
 const ANIO = 2026, MES = 12, PRIMERO = 7, ULTIMO = 24;
 const MEDIA = ["foto", "audio"];
 const MAX_MEDIA = 4.5 * 1024 * 1024;
-const CAMPOS = ["titulo", "mensaje", "enlace", "textoEnlace", "cupon", "pregunta"];
+const CAMPOS = ["titulo", "mensaje", "enlace", "textoEnlace", "cupon", "pregunta", "juego"];
+const LARGO = { mensaje: 5000, juego: 3000 };
 const AJUSTES_BASE = {
   para: "mi amor",
   de: "",
@@ -52,7 +53,7 @@ export default async (req) => {
       const datos = await leerDatos(), resp = await leerResp();
       const dias = {};
       for (const [k, v] of Object.entries(datos.dias)) {
-        if (abierto(Number(k))) dias[k] = { ...v, respuesta: resp[k]?.texto || "" };
+        if (abierto(Number(k))) dias[k] = { ...v, respuesta: resp[k]?.texto || "", juegoResp: resp[k]?.juego || "" };
       }
       return json({ ajustes: datos.ajustes, dias, hoy: hoy(), anio: ANIO, mes: MES, primero: PRIMERO, ultimo: ULTIMO });
     }
@@ -70,10 +71,10 @@ export default async (req) => {
       const d = dia(p[1]);
       if (!d || !abierto(d)) return json({ error: "Esta ventanita aún no se abre" }, 403);
       const body = await req.json().catch(() => ({}));
-      const t = texto(body.texto, 2000);
-      if (!t) return json({ error: "Escribe algo primero" }, 400);
+      const t = texto(body.texto, 2000), j = texto(body.juego, 4000);
+      if (!t && !j) return json({ error: "Escribe algo primero" }, 400);
       const resp = await leerResp();
-      resp[d] = { texto: t, fecha: new Date().toISOString() };
+      resp[d] = { ...(resp[d] || {}), ...(t ? { texto: t } : {}), ...(j ? { juego: j } : {}), fecha: new Date().toISOString() };
       await store().setJSON("respuestas", resp);
       return json({ ok: true });
     }
@@ -102,7 +103,7 @@ export default async (req) => {
           const b = await req.json();
           const prev = datos.dias[d] || {};
           const nuevo = { foto: prev.foto || 0, audio: prev.audio || 0 };
-          for (const c of CAMPOS) nuevo[c] = texto(b[c], c === "mensaje" ? 5000 : 500);
+          for (const c of CAMPOS) nuevo[c] = texto(b[c], LARGO[c] || 500);
           if (nuevo.enlace && !/^https?:\/\//i.test(nuevo.enlace)) nuevo.enlace = "https://" + nuevo.enlace;
           datos.dias[d] = nuevo;
           await store().setJSON("datos", datos);
