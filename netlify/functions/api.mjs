@@ -8,7 +8,7 @@ const ANIO = 2026, MES = 12, PRIMERO = 7, ULTIMO = 24;
 const MEDIA = ["foto", "audio"];
 const MAX_MEDIA = 4.5 * 1024 * 1024;
 const CAMPOS = ["titulo", "mensaje", "enlace", "textoEnlace", "cupon", "pregunta", "juego"];
-const LARGO = { mensaje: 5000, juego: 3000 };
+const LARGO = { mensaje: 5000, juego: 3000, cupon: 2000 };
 const AJUSTES_BASE = {
   para: "mi amor",
   de: "",
