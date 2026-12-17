@@ -106,6 +106,8 @@ h1{font:400 clamp(36px,10vw,44px)/1 "DM Serif Display",Georgia,serif;color:var(-
 .btn.sec{background:#efe6fb;color:var(--wall2)}
 .btn.gold{background:var(--gold);color:var(--ink)}
 .vales{display:grid;gap:14px}
+.caps-link{text-align:center;margin:6px 0 28px}
+.caps-link .btn{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 .coupon{border:2px dashed var(--wall);border-radius:14px;padding:16px;text-align:center}
 .coupon small{display:block;color:#6b5a8c}
 .coupon b{display:block;font:400 26px/1.15 "DM Serif Display",Georgia,serif;color:var(--wall2);margin:4px 0}
@@ -181,6 +183,7 @@ textarea{min-height:96px;resize:vertical}
     <div class="ground-snow" aria-hidden="true"></div>
   </div>
   <p class="firma" id="firma"></p>
+  <p class="caps-link"><a class="btn gold" href="/capsula.html">⏳ Nuestra cápsula del tiempo</a></p>
   </div>
   </div>
 
@@ -526,6 +529,8 @@ textarea{min-height:96px;resize:vertical}
         <label for="aLleg">Cuenta regresiva: fecha y hora de llegada (hora de Colombia)</label><input id="aLleg" type="datetime-local" value="${esc(a.llegada)}">
         <p class="hint">Déjalo vacío para ocultar la cuenta regresiva.</p>
         <label for="aLlegT">Texto de la cuenta regresiva</label><input id="aLlegT" value="${esc(a.textoLlegada)}" placeholder="Para volver a abrazarnos faltan">
+        <label for="aCaps">Cápsula del tiempo: se abre el (hora de Colombia)</label><input id="aCaps" type="datetime-local" value="${esc(a.capsulaAbre || "2027-12-30T11:00")}">
+        <p class="hint">${adm.capsula ? `Hay ${adm.capsula} cosa${adm.capsula > 1 ? "s" : ""} guardada${adm.capsula > 1 ? "s" : ""} en la cápsula. ` : "La cápsula está vacía. "}Nadie puede ver lo que hay adentro hasta esa fecha, ni siquiera tú. <a href="/capsula.html">Abrir la cápsula</a></p>
         <div class="acts"><button class="btn" type="submit">Guardar</button></div>
       </form></div>`;
     $("#ed").hidden = false; $("#ed").scrollTop = 0;
@@ -628,7 +633,7 @@ textarea{min-height:96px;resize:vertical}
     e.preventDefault();
     try {
       if (e.target.id === "fAj") {
-        const r = await api("admin/ajustes", { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ para: $("#aPara").value, de: $("#aDe").value, intro: $("#aIntro").value, llegada: $("#aLleg").value.slice(0, 16), textoLlegada: $("#aLlegT").value }) });
+        const r = await api("admin/ajustes", { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ para: $("#aPara").value, de: $("#aDe").value, intro: $("#aIntro").value, llegada: $("#aLleg").value.slice(0, 16), textoLlegada: $("#aLlegT").value, capsulaAbre: $("#aCaps").value.slice(0, 16) }) });
         adm.ajustes = r.ajustes; pintar(); toast("Guardado ✓");
       }
       if (e.target.id === "fDia") { const d = Number($("#ed").dataset.d); await guardarDia(d); toast(`Ventana del ${d} guardada ✓`); }

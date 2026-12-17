@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a1150">
+<title>Nuestra cápsula del tiempo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2a1150;--wall:#6d28d9;--wall2:#5b21b6;--cream:#fff7e8;--gold:#e9b949;--ink:#2a1150;--lila:#d8c7f5;--plum:#3b0764}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--cream);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+main{max-width:720px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 18px 48px}
+a{color:var(--gold)}
+.volver{display:inline-flex;align-items:center;min-height:44px;font-weight:800;text-decoration:none}
+h1{font:400 clamp(40px,9vw,60px)/1.02 "DM Serif Display",Georgia,serif;margin:10px 0 8px}
+.sub{color:var(--lila);margin:0 0 18px;font-size:17px}
+.cd{display:flex;gap:10px;margin:0 0 26px;flex-wrap:wrap}
+.cd div{background:#3a1a6b;border-radius:16px;padding:10px 16px;text-align:center;min-width:92px}
+.cd b{display:block;font:400 36px/1 "DM Serif Display",Georgia,serif;color:var(--gold)}
+.cd span{font-size:13px;color:var(--lila)}
+h2{font:400 28px/1.15 "DM Serif Display",Georgia,serif;margin:28px 0 12px}
+.sobres{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.sobre{position:relative;background:var(--cream);color:var(--ink);border-radius:14px;padding:52px 14px 14px;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.sobre::before{content:"";position:absolute;left:0;right:0;top:0;height:64px;background:#efe2ff;clip-path:polygon(0 0,100% 0,50% 100%)}
+.sobre .sello{position:absolute;left:50%;top:38px;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:#b3261e;box-shadow:inset 0 0 0 3px #d9473e;display:grid;place-items:center;color:#fff;font-size:14px}
+.sobre b{display:block;font:400 20px/1.15 "DM Serif Display",Georgia,serif;margin-top:6px}
+.sobre small{display:block;color:#6b5a8c;font-size:13px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tags span{font-size:12px;font-weight:800;background:#efe2ff;color:var(--wall2);border-radius:999px;padding:2px 9px}
+.quitar{margin-top:8px;background:none;border:0;color:#b3261e;font:inherit;font-size:13px;font-weight:800;padding:6px 0;min-height:32px;cursor:pointer}
+.vacio{color:var(--lila)}
+form{background:var(--cream);color:var(--ink);border-radius:22px;padding:20px}
+label{display:block;font-weight:800;margin:14px 0 6px}
+label:first-child{margin-top:0}
+input[type=text],input[type=email],textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid #d9c9f2;border-radius:12px;padding:12px;background:#fff;color:var(--ink)}
+textarea{min-height:170px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible,.file:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.chips button{font:inherit;font-weight:800;border:1.5px solid #d9c9f2;background:#fff;color:var(--wall2);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--wall);border-color:var(--wall);color:#fff}
+.files{display:flex;gap:10px;flex-wrap:wrap}
+.file{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:#efe2ff;color:var(--wall2);font-weight:800;cursor:pointer}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.hint{font-size:14px;color:#6b5a8c;margin:6px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:0;border-radius:999px;background:var(--wall);color:#fff;font:inherit;font-weight:800;cursor:pointer;margin-top:18px}
+.btn[disabled]{opacity:.6;cursor:wait}
+.ok{background:#e6f6ee;color:#1d6b46;border-radius:12px;padding:12px;margin-top:14px;font-weight:800}
+.err{color:#b3261e;font-weight:800;margin-top:10px}
+.carta{background:var(--cream);color:var(--ink);border-radius:20px;padding:20px;margin:0 0 16px}
+.carta .k{font-size:13px;font-weight:800;color:#6b5a8c;margin:0}
+.carta h3{font:400 26px/1.15 "DM Serif Display",Georgia,serif;margin:2px 0 10px}
+.carta p{white-space:pre-line;margin:0 0 12px;font-size:17px}
+.carta img{width:100%;border-radius:14px;display:block;margin:0 0 12px}
+.carta audio{width:100%}
+.abierta-t{color:var(--gold)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<a class="volver" href="/">← Volver al calendario</a>
+<h1>Nuestra cápsula<br>del tiempo</h1>
+<p class="sub" id="sub">Cargando…</p>
+<div class="cd" id="cd" hidden><div><b id="cdD">0</b><span>días</span></div><div><b id="cdH">0</b><span>horas</span></div><div><b id="cdM">0</b><span>minutos</span></div></div>
+
+<section id="sellada" hidden>
+<p>Aquí guardamos cartas, fotos y notas de voz para nosotros del futuro. Todo queda sellado: <b>nadie puede ver lo que hay adentro hasta el día que se abra</b>, ni siquiera quien lo escribió.</p>
+<h2 id="nT">Lo que ya está guardado</h2>
+<div class="sobres" id="sobres"></div>
+
+<h2>Que nos llegue un aviso</h2>
+<form id="fr" autocomplete="on">
+<label for="em">Tu correo</label>
+<input type="email" id="em" maxlength="120" placeholder="tucorreo@gmail.com" autocomplete="email" required>
+<p class="hint">El día que se abra la cápsula te llega un correo con el enlace para abrirla. Lo pueden poner los dos.</p>
+<button class="btn" type="submit" id="goR">Avísame ese día ✉️</button>
+<div id="msgR" aria-live="polite"></div>
+<p class="hint" id="avisos"></p>
+<p class="hint">También puedes guardarlo en tu calendario: <a id="gcal" target="_blank" rel="noopener">Google Calendar</a> · <a href="#" id="ics">Calendario del iPhone (.ics)</a></p>
+</form>
+
+<h2>Guardar algo en la cápsula</h2>
+<form id="f" autocomplete="off">
+<label for="de">¿Quién lo guarda?</label>
+<div class="chips" id="chips"></div>
+<input type="text" id="de" maxlength="40" placeholder="Tu nombre" required>
+<label for="texto">Carta para el futuro</label>
+<textarea id="texto" maxlength="6000" placeholder="Querido yo del futuro… / Mi amor, cuando leas esto…"></textarea>
+<label>Foto o nota de voz (opcional)</label>
+<div class="files">
+<label class="file" style="margin:0">📷 <span id="fN">Agregar foto</span><input type="file" id="foto" accept="image/*"></label>
+<label class="file" style="margin:0">🎙️ <span id="aN">Agregar nota de voz</span><input type="file" id="audio" accept="audio/*"></label>
+</div>
+<p class="hint">La nota de voz puede pesar hasta 4,5 MB. Puedes grabarla en Notas de voz y subirla aquí.</p>
+<button class="btn" type="submit" id="go">Sellar en la cápsula 💌</button>
+<div id="msg" aria-live="polite"></div>
+</form>
+</section>
+
+<section id="abierta" hidden>
+<h2 class="abierta-t">¡La cápsula se abrió! ✨</h2>
+<div id="cartas"></div>
+</section>
+</main>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let PIN = ""; try { PIN = sessionStorage.getItem("adviento-pin") || ""; } catch (e) {}
+let datos = null, abreMs = NaN;
+
+const api = async (path, opt = {}) => {
+  const headers = { ...(opt.headers || {}) }; if (PIN) headers["x-pin"] = PIN;
+  const r = await fetch("/api/" + path, { ...opt, headers });
+  const j = (r.headers.get("content-type") || "").includes("json") ? await r.json() : null;
+  if (!r.ok) throw new Error((j && j.error) || "Error " + r.status);
+  return j;
+};
+const fechaLarga = iso => new Date(iso).toLocaleDateString("es-CO", { day: "numeric", month: "long", year: "numeric", timeZone: "America/Bogota" });
+const abreTexto = a => {
+  const d = new Date(a + ":00-05:00");
+  return d.toLocaleDateString("es-CO", { day: "numeric", month: "long", year: "numeric", timeZone: "America/Bogota" }) + " a las " +
+    d.toLocaleTimeString("es-CO", { hour: "numeric", minute: "2-digit", timeZone: "America/Bogota" });
+};
+const reloj = () => {
+  if (isNaN(abreMs)) return;
+  const t = Math.max(0, abreMs - Date.now());
+  $("#cdD").textContent = Math.floor(t / 864e5).toLocaleString("es-CO");
+  $("#cdH").textContent = Math.floor(t / 36e5) % 24;
+  $("#cdM").textContent = Math.floor(t / 6e4) % 60;
+  if (t === 0 && datos && !datos.abierta) cargar();
+};
+
+const pintar = () => {
+  const d = datos, n = d.items.length;
+  abreMs = Date.parse(d.abre + ":00-05:00");
+  if (!d.abierta) {
+    $("#sub").textContent = "Se abre el " + abreTexto(d.abre);
+    $("#cd").hidden = false; reloj();
+    $("#sellada").hidden = false; $("#abierta").hidden = true;
+    $("#nT").textContent = n ? `Lo que ya está guardado · ${n}` : "Lo que ya está guardado";
+    $("#sobres").innerHTML = n ? d.items.map(i => `<div class="sobre"><span class="sello" aria-hidden="true">♥</span>
+      <small>De</small><b>${esc(i.de)}</b><small>Sellado el ${esc(fechaLarga(i.fecha))}</small>
+      <div class="tags">${i.texto ? "<span>Carta</span>" : ""}${i.foto ? "<span>Foto</span>" : ""}${i.audio ? "<span>Nota de voz</span>" : ""}</div>
+      ${PIN ? `<button class="quitar" data-q="${esc(i.id)}" type="button">Quitar</button>` : ""}</div>`).join("")
+      : `<p class="vacio">Todavía no hay nada. ¡Sé el primero en guardar algo!</p>`;
+    $("#avisos").textContent = d.avisos && d.avisos.length ? "Recibirán el aviso: " + d.avisos.join(", ") : "";
+    const ini = new Date(d.abre + ":00-05:00"), fin = new Date(ini.getTime() + 36e5), z = x => x.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+    $("#gcal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("Abrir nuestra cápsula del tiempo 💌") +
+      "&dates=" + z(ini) + "/" + z(fin) + "&details=" + encodeURIComponent("Hoy se abre nuestra cápsula: " + location.origin + "/capsula.html");
+    const nombres = [...new Set([d.de, ...d.items.map(i => i.de)].filter(Boolean))].slice(0, 4);
+    const actual = $("#de").value;
+    $("#chips").innerHTML = nombres.map(x => `<button type="button" data-n="${esc(x)}" aria-pressed="${x === actual}">${esc(x)}</button>`).join("");
+  } else {
+    $("#sub").textContent = "Se abrió el " + abreTexto(d.abre) + " · Esto es lo que guardamos 💛";
+    $("#cd").hidden = true; $("#sellada").hidden = true; $("#abierta").hidden = false;
+    $("#cartas").innerHTML = n ? d.items.map(i => `<article class="carta">
+      <p class="k">Guardado el ${esc(fechaLarga(i.fecha))}</p><h3>De ${esc(i.de)}</h3>
+      ${i.texto ? `<p>${esc(i.texto)}</p>` : ""}
+      ${i.foto ? `<img src="/api/capsula/${esc(i.id)}/foto" alt="Foto que guardó ${esc(i.de)}" loading="lazy">` : ""}
+      ${i.audio ? `<audio controls preload="metadata" src="/api/capsula/${esc(i.id)}/audio"></audio>` : ""}
+    </article>`).join("") : `<p class="vacio">La cápsula estaba vacía.</p>`;
+  }
+};
+const cargar = async () => {
+  try { datos = await api("capsula"); pintar(); }
+  catch (e) { $("#sub").textContent = "No pude abrir la cápsula. Revisa tu conexión 💜"; }
+};
+
+try { $("#de").value = localStorage.getItem("capsula-nombre") || ""; } catch (e) {}
+$("#chips").addEventListener("click", e => {
+  const b = e.target.closest("[data-n]"); if (!b) return;
+  $("#de").value = b.dataset.n;
+  $("#chips").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+});
+$("#ics").addEventListener("click", e => {
+  e.preventDefault(); if (!datos) return;
+  const ini = new Date(datos.abre + ":00-05:00"), fin = new Date(ini.getTime() + 36e5), z = x => x.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Mi Amor//Capsula//ES", "BEGIN:VEVENT", "UID:capsula-" + z(ini) + "@mi-amor", "DTSTAMP:" + z(new Date()),
+    "DTSTART:" + z(ini), "DTEND:" + z(fin), "SUMMARY:Abrir nuestra cápsula del tiempo 💌", "DESCRIPTION:Hoy se abre nuestra cápsula: " + location.origin + "/capsula.html",
+    "URL:" + location.origin + "/capsula.html", "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:Mañana se abre nuestra cápsula", "END:VALARM",
+    "BEGIN:VALARM", "TRIGGER:PT0M", "ACTION:DISPLAY", "DESCRIPTION:Hoy se abre nuestra cápsula", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "capsula-del-tiempo.ics";
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+});
+$("#fr").addEventListener("submit", async e => {
+  e.preventDefault();
+  const email = $("#em").value.trim(); $("#msgR").innerHTML = "";
+  $("#goR").disabled = true;
+  try {
+    const r = await api("capsula/recordar", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email, nombre: $("#de").value.trim() }) });
+    $("#msgR").innerHTML = `<p class="ok">¡Listo! Te avisaremos ese día ✉️${r.confirmado ? " Ya te mandamos un correo de confirmación (revisa también Spam)." : ""}</p>`;
+    $("#em").value = ""; await cargar();
+  } catch (err) { $("#msgR").innerHTML = `<p class="err">${esc(err.message)}</p>`; }
+  $("#goR").disabled = false;
+});
+$("#foto").addEventListener("change", e => { $("#fN").textContent = e.target.files[0] ? "Foto lista ✓" : "Agregar foto"; });
+$("#audio").addEventListener("change", e => { $("#aN").textContent = e.target.files[0] ? "Nota de voz lista ✓" : "Agregar nota de voz"; });
+$("#sobres").addEventListener("click", async e => {
+  const b = e.target.closest("[data-q]"); if (!b) return;
+  if (b.dataset.ok !== "1") { b.dataset.ok = "1"; b.textContent = "Toca otra vez para quitar"; return; }
+  try { await api("admin/capsula/" + b.dataset.q, { method: "DELETE" }); cargar(); } catch (err) { b.textContent = err.message; }
+});
+
+const reducir = file => new Promise((ok, no) => {
+  const img = new Image();
+  img.onload = () => {
+    const k = Math.min(1, 1600 / Math.max(img.width, img.height));
+    const cv = document.createElement("canvas"); cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+    cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height); URL.revokeObjectURL(img.src);
+    cv.toBlob(b => b ? ok(b) : no(new Error("No se pudo leer la foto")), "image/jpeg", 0.85);
+  };
+  img.onerror = () => no(new Error("No se pudo leer la foto"));
+  img.src = URL.createObjectURL(file);
+});
+
+$("#f").addEventListener("submit", async e => {
+  e.preventDefault();
+  const de = $("#de").value.trim(), texto = $("#texto").value.trim();
+  const foto = $("#foto").files[0], audio = $("#audio").files[0];
+  $("#msg").innerHTML = "";
+  if (!de) { $("#msg").innerHTML = `<p class="err">Escribe tu nombre.</p>`; return; }
+  if (!texto && !foto && !audio) { $("#msg").innerHTML = `<p class="err">Escribe una carta o agrega una foto o nota de voz.</p>`; return; }
+  if (audio && audio.size > 4.5 * 1024 * 1024) { $("#msg").innerHTML = `<p class="err">La nota de voz pesa más de 4,5 MB.</p>`; return; }
+  $("#go").disabled = true; $("#go").textContent = "Sellando…";
+  try {
+    try { localStorage.setItem("capsula-nombre", de); } catch (e2) {}
+    const r = await api("capsula", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ de, texto }) });
+    if (foto) { const b = await reducir(foto); await api(`capsula/${r.id}/foto`, { method: "PUT", headers: { "content-type": "image/jpeg" }, body: b }); }
+    if (audio) await api(`capsula/${r.id}/audio`, { method: "PUT", headers: { "content-type": audio.type || "audio/mpeg" }, body: audio });
+    $("#f").reset(); $("#de").value = de; $("#fN").textContent = "Agregar foto"; $("#aN").textContent = "Agregar nota de voz";
+    $("#msg").innerHTML = `<p class="ok">¡Sellado! 💌 Quedó guardado hasta el día que se abra la cápsula.</p>`;
+    await cargar();
+  } catch (err) { $("#msg").innerHTML = `<p class="err">${esc(err.message)}</p>`; }
+  $("#go").disabled = false; $("#go").textContent = "Sellar en la cápsula 💌";
+});
+
+cargar(); setInterval(reloj, 30000);
+}
+</script>
+</body>
+</html>
